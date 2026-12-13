@@ -1,68 +1,19 @@
 # MySubscriptions – Subscription Tracker System
 
-MySubscriptions is a full-stack MERN application designed to help users manage and track recurring subscriptions efficiently. The platform allows users to organize subscriptions, monitor renewal dates, and analyze monthly spending through a clean and responsive dashboard.
+MySubscriptions is a full-stack subscription management and spend-analytics platform built with **Next.js, TypeScript, Express.js, MongoDB, and Firebase Auth**. It helps users organize recurring subscriptions, monitor renewal alerts, and analyze monthly/annual spending from a responsive dashboard.
 
----
+## Features
+- **Authentication & Security:** User registration/login with Firebase Auth, JWT authentication, protected routes, and `bcryptjs` password hashing.
+- **Subscription Management:** Create, edit, search, filter, and track active subscriptions with renewal dates and categories.
+- **Dashboard & Spend Analytics:** Interactive Chart.js spending visualizations, MongoDB aggregation-based monthly/annual forecasts, and Nodemailer renewal alert support.
 
-# 🚀 Features
+## Tech Stack
+- **Frontend:** Next.js, React, TypeScript, Tailwind CSS, Chart.js, Framer Motion, Axios, Firebase Auth
+- **Backend:** Node.js, Express.js, MongoDB, Mongoose, Firebase Admin, JWT (`jsonwebtoken`), `bcryptjs`, Nodemailer
 
-## 🔐 Authentication & Security
-- User Registration and Login
-- JWT-based Authentication
-- Protected Routes
-- Secure Password Hashing using bcrypt
-
----
-
-## 📋 Subscription Management
-- Add New Subscriptions
-- Edit Existing Subscriptions
-- Delete Subscriptions
-- View Active Subscriptions
-- Track Renewal Dates
-
----
-
-## 📊 Dashboard & Analytics
-- Monthly Spending Overview
-- Subscription Analytics
-- Category-wise Tracking
-- Search and Filtering Functionality
-
----
-
-## 🎨 User Experience
-- Responsive User Interface
-- Modern Dashboard Design
-- Clean Navigation System
-- Organized Layout Structure
-
----
-
-# 🛠️ Tech Stack
-
-## Frontend
-- React / Next.js
-- Tailwind CSS
-- TypeScript
-
-## Backend
-- Node.js
-- Express.js
-- MongoDB
-- Mongoose
-
-## Authentication
-- JWT (JSON Web Tokens)
-- bcrypt.js
-
----
-
-# 📁 Project Structure
-
-```bash
-mysubscriptions-main/
-│
+## Project Structure
+```text
+subscription-tracker-system/
 ├── backend/
 │   ├── config/
 │   ├── controllers/
@@ -72,159 +23,58 @@ mysubscriptions-main/
 │   ├── seed/
 │   ├── server.js
 │   └── package.json
-│
 ├── frontend/
 │   ├── public/
 │   ├── src/
+│   │   ├── app/
+│   │   ├── components/
+│   │   ├── context/
+│   │   └── lib/
 │   ├── next.config.ts
 │   ├── package.json
 │   └── tsconfig.json
-│
-├── README.md
-└── .gitignore
+└── README.md
 ```
 
----
+## API Endpoints
+| Route Prefix | Purpose |
+| :--- | :--- |
+| `/api/auth` | User registration, login, and authentication flows |
+| `/api/subscriptions` | CRUD operations and spend analytics for user subscriptions |
+| `/api/users` | User profile and account preferences |
 
-# ⚙️ Installation & Setup
+## Running Locally
 
-## 1️⃣ Clone the Repository
-
+### 1. Clone the Repository
 ```bash
-git clone https://github.com/your-username/subscription-tracker-system.git
-```
-
----
-
-## 2️⃣ Navigate to Project Directory
-
-```bash
+git clone https://github.com/heyyitsdhairya/subscription-tracker-system.git
 cd subscription-tracker-system
 ```
 
----
-
-## 3️⃣ Install Backend Dependencies
-
+### 2. Backend Setup
 ```bash
 cd backend
 npm install
 ```
+Create a `.env` file inside `backend/`:
+```env
+PORT=5000
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_secret_key
+```
+Start the backend server (`http://localhost:5000`):
+```bash
+npm run dev
+```
 
----
-
-## 4️⃣ Install Frontend Dependencies
-
-Open a new terminal and run:
-
+### 3. Frontend Setup
+Open a new terminal:
 ```bash
 cd frontend
 npm install
-```
-
----
-
-# 🔑 Environment Variables
-
-Create a `.env` file inside the `backend/` directory and add the following:
-
-```env
-PORT=5000
-MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_secret_key
-```
-
----
-
-# ▶️ Running the Application
-
-## Run Backend Server
-
-Inside the `backend` folder:
-
-```bash
 npm run dev
 ```
+Open `http://localhost:3000` in your browser.
 
-Backend server will run on:
-
-```bash
-http://localhost:5000
-```
-
----
-
-## Run Frontend
-
-Inside the `frontend` folder:
-
-```bash
-npm run dev
-```
-
-Frontend application will run on:
-
-```bash
-http://localhost:3000
-```
-
----
-
-# 📌 API Endpoints
-
-## Authentication Routes
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | `/api/users/register` | Register User |
-| POST | `/api/users/login` | Login User |
-
----
-
-## Subscription Routes
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/api/subscriptions` | Get All Subscriptions |
-| POST | `/api/subscriptions` | Create Subscription |
-| PUT | `/api/subscriptions/:id` | Update Subscription |
-| DELETE | `/api/subscriptions/:id` | Delete Subscription |
-
----
-
-# 📸 Screenshots
-
-Add screenshots of:
-- Login Page
-- Dashboard
-- Subscription Cards
-- Analytics Section
-
----
-
-# 📌 Future Improvements
-
-- Email Notifications for Renewals
-- Payment Integration
-- Dark Mode
-- Subscription Reminder System
-- Export Reports
-- Mobile Optimization
-
----
-
-# 🤝 Contributing
-
-Contributions are welcome. Feel free to fork the repository and submit pull requests.
-
----
-
-# 📄 License
-
-This project is licensed under the MIT License.
-
----
-
-# 👨‍💻 Author
-
-Developed by **Dhairya Shah**
+## Author
+**Dhairya Shah** · [Portfolio](https://heyyitsdhairya.github.io/Portfolio/) · [LinkedIn](https://www.linkedin.com/in/dhairyashah09)
